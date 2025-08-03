@@ -3,7 +3,6 @@ import re
 import json
 import math
 import time
-import random
 import argparse
 from dataclasses import dataclass
 from typing import List, Dict, Any, Tuple, Optional
@@ -18,6 +17,7 @@ from transformers import (
     AdamW,
     get_linear_schedule_with_warmup,
 )
+import secrets
 
 
 @dataclass
@@ -82,7 +82,7 @@ class PromptDataset:
     def iter_batches(self, batch_size: int, shuffle=True):
         idxs = list(range(len(self)))
         if shuffle:
-            random.shuffle(idxs)
+            secrets.SystemRandom().shuffle(idxs)
         for i in range(0, len(idxs), batch_size):
             yield [self.items[j] for j in idxs[i : i + batch_size]]
 
